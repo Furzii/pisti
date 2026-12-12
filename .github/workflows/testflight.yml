@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ASC_KEY_ID: 43D6LJVNQ9
+  ASC_KEY_ID: UNU9UC9UU9
   ASC_ISSUER_ID: 93715ecd-520e-4f1b-a9f0-8fd3b1130ba4
   TEAM_ID: 7LG68WYWWS
 
