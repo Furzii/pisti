@@ -54,7 +54,7 @@
   <header class="bar">
     <div class="logo sm"><span class="lc">P</span><span class="lt">Pişti</span></div>
     <div class="sp"></div>
-    <button class="chip gold" id="btnCoins1" aria-label="Çiplerin"><span class="coinChip"><i class="coinI"></i><b class="coinN">0</b></span></button>
+    <button class="chip gold" id="btnCoins1" aria-label="Altınların"><span class="coinChip"><i class="coinI"></i><b class="coinN">0</b></span></button>
     <button class="chip" id="btnLeaders" aria-label="Liderler">🏆</button>
     <button class="chip" id="btnHow1" aria-label="Nasıl oynanır">?</button>
     <button class="chip me" id="btnProfile"><i class="lvl" id="meLvl">1</i><span id="meName">…</span></button>
@@ -72,7 +72,7 @@
     <button class="chip" id="btnBackCities" aria-label="Şehirler">←</button>
     <div class="lobbyTitle"><span class="plateNo" id="lbPlate">34</span><b id="lbCity">İstanbul</b><small id="lbOnline"></small></div>
     <div class="sp"></div>
-    <button class="chip gold" id="btnCoins2" aria-label="Çiplerin"><span class="coinChip"><i class="coinI"></i><b class="coinN">0</b></span></button>
+    <button class="chip gold" id="btnCoins2" aria-label="Altınların"><span class="coinChip"><i class="coinI"></i><b class="coinN">0</b></span></button>
     <button class="chip" id="btnHow2" aria-label="Nasıl oynanır">?</button>
   </header>
   <div class="wrap">
@@ -219,7 +219,7 @@
     <label class="lbl">Masa adı<input id="cName" maxlength="24" placeholder="Örn. Akşamcılar"></label>
     <div class="lbl">Kaç kişi?<div class="seg" id="cSize"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
     <div class="lbl" id="cTeamsRow" hidden>Oyun şekli<div class="seg" id="cTeams"><button type="button" data-v="0" class="on">Herkes kendine</button><button type="button" data-v="1">Eşli (2'ye 2)</button></div></div>
-    <div class="lbl">Giriş ücreti (çip)<div class="seg" id="cStake"><button type="button" data-v="0" class="on">Bedava</button><button type="button" data-v="250">250</button><button type="button" data-v="1000">1B</button><button type="button" data-v="5000">5B</button><button type="button" data-v="25000">25B</button></div></div>
+    <div class="lbl">Salon<div class="seg" id="cStake"><button type="button" data-v="0" class="on">Mahalle</button><button type="button" data-v="250">Çay Ocağı</button><button type="button" data-v="1000">Esnaf</button><button type="button" data-v="5000">Usta</button><button type="button" data-v="25000">Ağa</button></div></div>
     <div class="lbl">Bitiş puanı<div class="seg" id="cTarget"><button type="button" data-v="51">51</button><button type="button" data-v="101" class="on">101</button><button type="button" data-v="151">151</button></div></div>
     <div class="row2"><button class="btn pri" type="submit">Masayı aç</button><button class="btn sec" type="button" data-close>Vazgeç</button></div>
   </form>
@@ -261,16 +261,16 @@
 
 <div class="modal" id="mBonus" hidden>
   <div class="box center">
-    <h3 class="h3">Çiplerin</h3>
+    <h3 class="h3">Altınların</h3>
     <div class="bigCoins"><i class="coinI big"></i><b class="coinN">0</b></div>
     <p class="note" id="bonusNote">Her gün uğra, çay paranı al.</p>
     <button class="btn pri" id="btnBonus">Günlük çay parası: +1.000</button>
     <div id="shopBox" class="shopBox" hidden>
-      <button class="btn sec" id="btnAd">Reklam izle: +500 çip</button>
+      <button class="btn sec" id="btnAd">Reklam izle: +500 altın</button>
       <div class="packs" id="packList"></div>
       <p class="note small" id="shopNote"></p>
     </div>
-    <p class="note small">Çipler yalnızca oyun içindir; gerçek paraya çevrilemez. Çipin biterse “Mahalle Kahvesi” her zaman bedava.</p>
+    <p class="note small">Altınlar oynadıkça kazanılan oyun içi puandır; satılamaz, harcanmaz, gerçek paraya çevrilemez. Liderlik tablosundaki sıranı belirler.</p>
     <button class="btn sec" data-close>Kapat</button>
   </div>
 </div>
@@ -304,7 +304,7 @@
       <section><h4>7. El sonu puanları</h4>
         <table class="sum"><tr><td>En çok kart</td><td>3</td></tr><tr><td>Her As</td><td>1</td></tr><tr><td>Her Vale</td><td>1</td></tr><tr><td>Sinek 2 (2♣)</td><td>2</td></tr><tr><td>Karo 10 (10♦)</td><td>3</td></tr><tr><td>Pişti</td><td>10</td></tr><tr><td>Vale piştisi</td><td>20</td></tr></table>
         <p>Destede kalan son kartları en son kart alan oyuncu alır.</p></section>
-      <section><h4>8. Çipler ve salonlar</h4><p>Her salonun bir giriş ücreti vardır; oyun başlarken herkes ücreti ortaya koyar, kazanan ortadaki ödülü alır. Kaybeden de eli boş kalkmaz: herkes çay parası, her pişti için de ayrıca bonus kazanır. Her gün 1.000 çip çay paran hazır; “Mahalle Kahvesi” her zaman bedava.</p></section>
+      <section><h4>8. Altın, seviye ve salonlar</h4><p>Her oyunun sonunda masadaki herkes altın ve tecrübe puanı (XP) kazanır; kazanan daha fazlasını alır, her pişti de ayrıca altın getirir. Masaya hiçbir şey yatırılmaz, kaybeden bir şey kaybetmez. XP biriktikçe seviye atlarsın; üst salonlar (Çay Ocağı, Esnaf Lokali, Ustalar Masası, Ağalar Salonu) belli seviyelerde açılır. Altınlar liderlik tablosundaki sıranı belirler. Her gün 1.000 altınlık çay paran da hazır.</p></section>
       <section><h4>9. İpuçları</h4><p>Yer boşken değerli kart (As, 10♦, 2♣) atma; rakibe pişti fırsatı verir. Çok çıkmış bir sayıyı atmak daha güvenlidir. Her hamle için 25 saniyen var; süre dolarsa kartı senin yerine sistem atar.</p></section>
     </div>
     <button class="btn pri" data-close>Anladım, oynayalım</button>
