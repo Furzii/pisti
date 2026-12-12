@@ -6,7 +6,7 @@ name: TestFlight
 on:
   push:
     branches: [main]
-    paths-ignore: ["README.md", "APP_STORE.md", "store/**"]
+    paths-ignore: ["README.md", "APP_STORE.md", "store/**", "scripts/**", ".github/workflows/asc.yml"]
   workflow_dispatch:
 
 concurrency:
