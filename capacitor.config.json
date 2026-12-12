@@ -1,0 +1,7 @@
+{
+  "appId": "com.furzii.pisti",
+  "appName": "Pişti Kahvesi",
+  "webDir": "www",
+  "backgroundColor": "#1a110c",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "allowsLinkPreview": false }
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Pişti Kahvesi</title>
+<meta name="description" content="Türkiye'nin kahvehanesinde canlı, online pişti. 2-4 kişi, eşli ya da tekli; İstanbul, Ankara, İzmir, Trabzon sunucuları.">
+<meta name="theme-color" content="#1a110c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pişti">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<section class="screen" id="scrAuth">
+  <div class="hero">
+    <div class="logo"><span class="lc">P</span><span>Pişti<small>Kahvesi</small></span></div>
+    <p class="tag">Kahvede canlı pişti. 2–4 kişi, tekli ya da eşli. Pişti yapan ayağa kalkar, kartı masaya çarpar.</p>
+    <div class="authBox" id="authMain">
+      <button class="btn apple" id="btnApple" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.8 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3-1.5z"/></svg>Apple ile devam et</button>
+      <button class="btn pri" id="btnGuest">Misafir olarak oyna</button>
+      <button class="btn sec" id="btnEmailShow">E-posta ile giriş / kayıt</button>
+    </div>
+    <form class="authBox" id="authEmail" hidden>
+      <label>E-posta<input type="email" id="emIn" autocomplete="email" required></label>
+      <label>Şifre<input type="password" id="pwIn" autocomplete="current-password" minlength="6" required></label>
+      <div class="row2"><button class="btn pri" id="btnLogin" type="submit">Giriş yap</button><button class="btn sec" id="btnSignup" type="button">Kayıt ol</button></div>
+      <button class="link" type="button" id="btnBack1">← Geri</button>
+    </form>
+    <p class="msg" id="authMsg" role="status"></p>
+    <p class="fine">Devam ederek <a href="terms.html" target="_blank">kullanım koşullarını</a> ve <a href="privacy.html" target="_blank">gizlilik politikasını</a> kabul etmiş olursun. <a href="support.html" target="_blank">Destek</a></p>
+  </div>
+</section>
+
+<!-- ============ PROFILE SETUP ============ -->
+<section class="screen" id="scrName" hidden>
+  <div class="hero">
+    <h2 class="h2">Masada ne diye çağıralım?</h2>
+    <label class="lbl">Takma adın<input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="Örn. Tavla Ustası"></label>
+    <button class="btn pri" id="btnNameOk">Kahveye gir</button>
+    <p class="msg" id="nameMsg"></p>
+  </div>
+</section>
+
+<!-- ============ CITIES ============ -->
+<section class="screen" id="scrCities" hidden>
+  <header class="bar">
+    <div class="logo sm"><span class="lc">P</span><span class="lt">Pişti</span></div>
+    <div class="sp"></div>
+    <button class="chip gold" id="btnCoins1" aria-label="Çiplerin"><span class="coinChip"><i class="coinI"></i><b class="coinN">0</b></span></button>
+    <button class="chip" id="btnLeaders" aria-label="Liderler">🏆</button>
+    <button class="chip" id="btnHow1" aria-label="Nasıl oynanır">?</button>
+    <button class="chip me" id="btnProfile"><i class="lvl" id="meLvl">1</i><span id="meName">…</span></button>
+  </header>
+  <div class="wrap">
+    <h1 class="h1">Sunucu seç</h1>
+    <p class="sub">Her şehir ayrı bir kahve. Arkadaşlarınla aynı şehirde buluş.</p>
+    <div class="cities" id="cityGrid"></div>
+  </div>
+</section>
+
+<!-- ============ LOBBY ============ -->
+<section class="screen" id="scrLobby" hidden>
+  <header class="bar">
+    <button class="chip" id="btnBackCities" aria-label="Şehirler">←</button>
+    <div class="lobbyTitle"><span class="plateNo" id="lbPlate">34</span><b id="lbCity">İstanbul</b><small id="lbOnline"></small></div>
+    <div class="sp"></div>
+    <button class="chip gold" id="btnCoins2" aria-label="Çiplerin"><span class="coinChip"><i class="coinI"></i><b class="coinN">0</b></span></button>
+    <button class="chip" id="btnHow2" aria-label="Nasıl oynanır">?</button>
+  </header>
+  <div class="wrap">
+    <div class="quick">
+      <div class="seg" id="quickSize" role="radiogroup" aria-label="Kişi sayısı">
+        <button data-v="2" class="on">2 kişi</button><button data-v="3">3 kişi</button><button data-v="4">4 kişi</button>
+      </div>
+      <div class="seg" id="quickTeams" hidden><button data-v="0" class="on">Herkes kendine</button><button data-v="1">Eşli</button></div>
+    </div>
+    <h3 class="h3">Salonlar</h3>
+    <p class="sub">Salonu seç, hemen oyna. Masada boş yer kalırsa birkaç saniye içinde botlar oturur.</p>
+    <div class="rooms" id="roomList"></div>
+    <div class="rowH"><h3 class="h3">Açık masalar</h3><button class="chip" id="btnCreate">+ Masa kur</button></div>
+    <div class="tables" id="tableList"></div>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section class="screen game" id="scrGame" hidden>
+  <div class="scene" id="scene">
+    <svg id="world" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="felt" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#2b8c5d"/><stop offset="1" stop-color="#0f3d29"/></radialGradient>
+        <radialGradient id="glow" cx="50%" cy="10%" r="70%"><stop offset="0" stop-color="#ffd99a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></linearGradient>
+        <pattern id="tile" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#1f5f66"/><path d="M10 1l8 6-8 6-8-6z" fill="#e9e1cf"/><circle cx="10" cy="7" r="2.2" fill="#c0392b"/></pattern>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2c"/><stop offset=".12" stop-color="#6b4020"/><stop offset="1" stop-color="#3a2110"/></linearGradient>
+        <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c4" stop-opacity=".2"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+        <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6M3 0v6" stroke="#000" stroke-opacity=".07" stroke-width="1"/></pattern>
+        <pattern id="floor" width="80" height="24" patternUnits="userSpaceOnUse"><rect width="80" height="24" fill="#2a1a10"/><path d="M0 23.5h80M40 0v24" stroke="#00000055" stroke-width="2"/></pattern>
+      </defs>
+      <!-- room -->
+      <rect x="-1200" y="-1400" width="3200" height="2400" fill="#2f1d15"/>
+      <rect x="-800" y="-120" width="2400" height="382" fill="url(#glow)"/>
+      <rect x="-800" y="150" width="2400" height="14" fill="url(#tile)"/>
+      <rect x="-800" y="164" width="2400" height="98" fill="#3d2618"/>
+      <g fill="#33200f" stroke="#4d321f" stroke-width="2"><rect x="-320" y="174" width="96" height="74" rx="3"/><rect x="-210" y="174" width="96" height="74" rx="3"/><rect x="-100" y="174" width="96" height="74" rx="3"/><rect x="14" y="174" width="96" height="74" rx="3"/><rect x="690" y="174" width="96" height="74" rx="3"/><rect x="800" y="174" width="96" height="74" rx="3"/><rect x="910" y="174" width="96" height="74" rx="3"/><rect x="1020" y="174" width="96" height="74" rx="3"/></g>
+      <rect x="-1200" y="262" width="3200" height="900" fill="url(#floor)"/>
+      <g transform="translate(70 70)"><circle r="30" fill="#e9dfc8" stroke="#6b4423" stroke-width="6"/><path d="M0 0V-19M0 0l13 7" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle r="2.5" fill="#c0392b"/></g>
+      <g transform="translate(676 34)"><rect width="104" height="70" fill="#6b4423"/><rect x="6" y="6" width="92" height="58" fill="#e8925a"/><rect x="6" y="44" width="92" height="20" fill="#2d5d78"/><path d="M14 44h76v-6h-8v-8h-6l-4-6-4 6h-6v-10l-2-8-2 8v10h-10v-6h-4v6h-12v-4h-4z" fill="#3a2418"/></g>
+      <g transform="translate(-130 60)"><rect width="120" height="80" rx="4" fill="#6b4423"/><rect x="8" y="8" width="104" height="64" fill="#c9b48a"/><text x="60" y="47" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="17" fill="#7a2d22">ÇAY 5₺</text></g>
+      <g id="decor">
+        <rect x="-1200" y="-1400" width="3200" height="700" fill="#1e120c"/>
+        <g transform="translate(400 -250)"><rect x="-190" y="-44" width="380" height="88" rx="8" fill="#4e2f1b" stroke="#2a180d" stroke-width="6"/><rect x="-176" y="-30" width="352" height="60" rx="4" fill="#6b4423"/><text y="14" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="40" fill="#e2bd72" letter-spacing="3">KIRAATHANE</text></g>
+        <path d="M110 -60h580" stroke="#4e2f1b" stroke-width="12" stroke-linecap="round"/>
+        <g fill="#ffffff40" stroke="#ffffff80" stroke-width="1.5"><path d="M150 -66q-3 -12 3 -18q-4 -7 -2 -18h14q2 11 -2 18q6 6 3 18z"/><path d="M190 -66q-3 -12 3 -18q-4 -7 -2 -18h14q2 11 -2 18q6 6 3 18z"/><path d="M230 -66q-3 -12 3 -18q-4 -7 -2 -18h14q2 11 -2 18q6 6 3 18z"/><path d="M570 -66q-3 -12 3 -18q-4 -7 -2 -18h14q2 11 -2 18q6 6 3 18z"/><path d="M610 -66q-3 -12 3 -18q-4 -7 -2 -18h14q2 11 -2 18q6 6 3 18z"/></g>
+        <g transform="translate(330 -112)"><rect width="140" height="46" rx="8" fill="#7a2d22"/><circle cx="30" cy="23" r="14" fill="#2a180d"/><circle cx="30" cy="23" r="7" fill="#6b4423"/><rect x="58" y="12" width="68" height="22" rx="3" fill="#e9dfc8"/><path d="M66 23h52" stroke="#7a2d22" stroke-width="2"/></g>
+        <g transform="translate(150 -470)"><rect width="110" height="140" rx="4" fill="#6b4423"/><rect x="8" y="8" width="94" height="124" fill="#2d5d78"/><path d="M8 100q30-30 50-10t44-20v62H8z" fill="#3a2418"/><circle cx="72" cy="40" r="12" fill="#f4d58d"/></g>
+        <g transform="translate(540 -470)"><rect width="110" height="140" rx="4" fill="#6b4423"/><rect x="8" y="8" width="94" height="124" fill="#8a3b2a"/><g fill="#e2bd72"><circle cx="55" cy="70" r="26" fill="none" stroke="#e2bd72" stroke-width="5"/><path d="M55 44l6 18h18l-14 11 5 18-15-11-15 11 5-18-14-11h18z"/></g></g>
+      </g>
+      <path d="M400 -700V26" stroke="#111" stroke-width="2"/>
+      <polygon points="374,52 426,52 660,262 140,262" fill="url(#cone)"/>
+      <path d="M364 54q36-38 72 0z" fill="#c0392b"/><circle cx="400" cy="55" r="7" fill="#fff4d6"/>
+
+      <!-- opponents behind the table: A left, P across, B right -->
+      <g class="rig" id="rigA" transform="translate(205 78) scale(.9) translate(-270 0)"><g id="chairA"></g><g id="bodyA"></g></g>
+      <g class="rig" id="rigB" transform="translate(595 78) scale(-.9 .9) translate(-270 0)"><g id="chairB"></g><g id="bodyB"></g></g>
+      <g class="rig" id="rigP" transform="translate(400 30) scale(1.15) translate(-270 0)"><g id="chairP"></g><g id="bodyP"></g></g>
+
+      <!-- table -->
+      <polygon points="118,256 682,256 1090,700 -290,700" fill="#000" opacity=".35"/>
+      <polygon points="136,249 664,249 1040,660 -240,660" fill="url(#wood)"/>
+      <path d="M136 249H664" stroke="#c98a4a" stroke-width="2" opacity=".7"/>
+      <polygon points="150,262 650,262 1012,636 -212,636" fill="url(#felt)"/>
+      <polygon points="150,262 650,262 1012,636 -212,636" fill="url(#weave)"/>
+      <path d="M150 262H650" stroke="#00000066" stroke-width="5"/>
+      <path d="M150 262L-212 636M650 262L1012 636" stroke="#00000040" stroke-width="6"/>
+      <polygon points="178,284 622,284 880,560 -80,560" fill="none" stroke="#e2bd72" stroke-opacity=".28" stroke-width="2"/>
+      <ellipse cx="400" cy="345" rx="330" ry="120" fill="url(#pool)"/>
+      <ellipse cx="400" cy="352" rx="62" ry="22" fill="#000" opacity=".22"/>
+
+      <g class="rig" transform="translate(205 78) scale(.9) translate(-270 0)" id="rigA2"><g id="teaA"></g><g id="cdA"></g><g id="armA"></g></g>
+      <g class="rig" transform="translate(595 78) scale(-.9 .9) translate(-270 0)" id="rigB2"><g id="teaB"></g><g id="cdB"></g><g id="armB"></g></g>
+      <g class="rig" transform="translate(400 30) scale(1.15) translate(-270 0)" id="rigP2"><g id="teaP"></g><g id="cdP"></g><g id="armP"></g></g>
+
+      <!-- my things on the table -->
+      <g transform="translate(660 402) scale(1.7) translate(-168 -283)"><g id="teaM"></g></g>
+      <g id="myRight">
+        <path d="M900 430L640 486Q610 498 616 560H900z" fill="var(--mytop,#d4932a)"/>
+        <path d="M628 470q-34-6-46 16q-6 20 12 30q26 10 44-6q12-14-10-40z" fill="var(--myskin,#eab58b)"/><path d="M592 488q12-4 22 2M590 500q12-3 22 3" stroke="#00000026" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- me, seen from behind (replay camera) -->
+      <g id="rigM" transform="translate(400 330) scale(2) translate(-270 0)" opacity="0"><g id="bodyM"></g><g id="cdM"></g><g id="armM"></g></g>
+    </svg>
+
+    <div class="world" id="worldOv">
+      <div class="at deck" id="deck" style="left:19.5%;top:71.2%"></div>
+      <div class="at ofan" id="fanA" style="left:30%;top:58.7%"></div>
+      <div class="at ofan" id="fanP" style="left:41.9%;top:57.7%"></div>
+      <div class="at ofan" id="fanB" style="left:70%;top:58.7%"></div>
+      <div class="at pile" id="pile" style="left:50%;top:66.35%"></div>
+      <div class="pn" id="pn" style="left:61.9%;top:74%"></div>
+      <div class="at stash" id="stashM" style="left:19%;top:87.5%"></div>
+      <div class="at plate" id="plateA" style="left:25.6%;top:24.6%"><b></b><small></small></div>
+      <div class="at plate" id="plateP" style="left:50%;top:18%"><b></b><small></small></div>
+      <div class="at plate" id="plateB" style="left:74.4%;top:24.6%"><b></b><small></small></div>
+      <div class="bubble" id="bubA" style="left:36%;top:30%" hidden></div>
+      <div class="bubble" id="bubP" style="left:61%;top:23%" hidden></div>
+      <div class="bubble" id="bubB" style="left:64%;top:30%" hidden></div>
+      <div class="at spot" id="spot" style="left:50%;top:66.35%"></div>
+      <div id="fx"></div>
+    </div>
+
+    <!-- screen space: my hand, HUD -->
+    <div class="screenL" id="screenL">
+      <svg class="handBack" viewBox="0 0 400 120" aria-hidden="true"><path d="M60 120L150 52L214 78L170 120Z" fill="var(--mytop,#d4932a)"/><ellipse cx="200" cy="100" rx="58" ry="32" fill="var(--myskin,#eab58b)"/></svg>
+      <div class="hand" id="hand" aria-label="Elindeki kartlar"></div>
+      <svg class="handFront" viewBox="0 0 400 120" aria-hidden="true"><path d="M178 120Q172 84 192 64Q206 54 213 66Q218 80 207 98L206 120Z" fill="var(--myskin,#eab58b)"/><path d="M194 70q8-5 13 2" stroke="#00000030" stroke-width="2.5" fill="none"/></svg>
+      <div class="mebox" id="meBox"><div class="stashLbl" id="myLbl"></div><div class="timer" id="myTimer"><i></i></div></div>
+    </div>
+
+    <div class="hud">
+      <button class="chip" id="btnMenu" aria-label="Menü">☰</button>
+      <div class="scores" id="scores"></div>
+      <button class="chip" id="btnPeek" hidden title="Gördüğün kapalı kartlar">👁</button>
+      <button class="chip" id="btnEmo" aria-label="İfade gönder">💬</button>
+      <button class="chip" id="btnSnd" aria-label="Ses">🔊</button>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="emoBar" id="emoBar" hidden></div>
+    <div class="bubble mine" id="bubM" hidden></div>
+    <div class="peek" id="peekBox" hidden><span>Kapalı kartları sen aldın</span><div id="peekCards"></div></div>
+
+    <div class="vig"></div><div class="lines"></div>
+    <div class="lb t"></div><div class="lb b"></div>
+    <div class="speed">◀◀ 0.25×</div>
+    <div class="flash" id="flash"></div>
+
+    <div class="waitPanel" id="waitPanel" hidden>
+      <h3 id="wTitle">Masa</h3>
+      <p id="wInfo"></p>
+      <ul id="wPlayers"></ul>
+      <p id="wAuto" class="wAuto"></p>
+      <button class="btn pri" id="btnFill">Botlarla hemen başla</button>
+      <div class="row2"><button class="btn sec" id="btnInvite">Arkadaş çağır</button><button class="btn sec" id="btnLeaveW">Masadan kalk</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODALS ============ -->
+<div class="modal" id="mCreate" hidden>
+  <form class="box" id="createForm">
+    <h3 class="h3">Masa kur</h3>
+    <label class="lbl">Masa adı<input id="cName" maxlength="24" placeholder="Örn. Akşamcılar"></label>
+    <div class="lbl">Kaç kişi?<div class="seg" id="cSize"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+    <div class="lbl" id="cTeamsRow" hidden>Oyun şekli<div class="seg" id="cTeams"><button type="button" data-v="0" class="on">Herkes kendine</button><button type="button" data-v="1">Eşli (2'ye 2)</button></div></div>
+    <div class="lbl">Giriş ücreti (çip)<div class="seg" id="cStake"><button type="button" data-v="0" class="on">Bedava</button><button type="button" data-v="250">250</button><button type="button" data-v="1000">1B</button><button type="button" data-v="5000">5B</button><button type="button" data-v="25000">25B</button></div></div>
+    <div class="lbl">Bitiş puanı<div class="seg" id="cTarget"><button type="button" data-v="51">51</button><button type="button" data-v="101" class="on">101</button><button type="button" data-v="151">151</button></div></div>
+    <div class="row2"><button class="btn pri" type="submit">Masayı aç</button><button class="btn sec" type="button" data-close>Vazgeç</button></div>
+  </form>
+</div>
+
+<div class="modal" id="mEnd" hidden>
+  <div class="box">
+    <h3 class="h3" id="endTitle">El bitti</h3>
+    <div class="payBox" id="payBox" hidden><i class="coinI big"></i><b id="payN">+0</b><small id="payS"></small></div>
+    <div class="scroll"><table class="sum" id="sumTbl"></table></div>
+    <p class="note" id="endNote"></p>
+    <div class="row2"><button class="btn pri" id="btnReady">Hazırım</button><button class="btn sec" id="btnEndLobby" hidden>Lobiye dön</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mMenu" hidden>
+  <div class="box">
+    <h3 class="h3">Menü</h3>
+    <button class="btn sec" id="btnHow3">Nasıl oynanır?</button>
+    <button class="btn sec" id="btnInvite2">Davet bağlantısını kopyala</button>
+    <button class="btn danger" id="btnLeave">Masadan kalk</button>
+    <button class="btn sec" data-close>Oyuna dön</button>
+  </div>
+</div>
+
+<div class="modal" id="mProfile" hidden>
+  <div class="box">
+    <h3 class="h3">Profil</h3>
+    <label class="lbl">Takma ad<input id="pName" maxlength="16"></label>
+    <div class="lvlBox"><i class="lvl" id="pLvl">1</i><div><b id="pLvlT">Seviye 1</b><div class="xpBar"><i id="pXp"></i></div></div><span class="coinChip"><i class="coinI"></i><b class="coinN">0</b></span></div>
+    <div class="stats" id="pStats"></div>
+    <p class="note" id="pKind"></p>
+    <button class="btn pri" id="btnPSave">Kaydet</button>
+    <button class="btn sec" id="btnLogout">Çıkış yap</button>
+    <button class="btn danger" id="btnDelete">Hesabımı sil</button>
+    <button class="btn sec" data-close>Kapat</button>
+  </div>
+</div>
+
+<div class="modal" id="mBonus" hidden>
+  <div class="box center">
+    <h3 class="h3">Çiplerin</h3>
+    <div class="bigCoins"><i class="coinI big"></i><b class="coinN">0</b></div>
+    <p class="note" id="bonusNote">Her gün uğra, çay paranı al.</p>
+    <button class="btn pri" id="btnBonus">Günlük çay parası: +1.000</button>
+    <div id="shopBox" class="shopBox" hidden>
+      <button class="btn sec" id="btnAd">Reklam izle: +500 çip</button>
+      <div class="packs" id="packList"></div>
+      <p class="note small" id="shopNote"></p>
+    </div>
+    <p class="note small">Çipler yalnızca oyun içindir; gerçek paraya çevrilemez. Çipin biterse “Mahalle Kahvesi” her zaman bedava.</p>
+    <button class="btn sec" data-close>Kapat</button>
+  </div>
+</div>
+
+<div class="modal" id="mLeaders" hidden>
+  <div class="box">
+    <h3 class="h3">Kahvenin ağaları</h3>
+    <ol class="leaders" id="leadList"></ol>
+    <button class="btn sec" data-close>Kapat</button>
+  </div>
+</div>
+
+<div class="modal" id="mConfirm" hidden>
+  <div class="box">
+    <h3 class="h3" id="cfTitle">Emin misin?</h3>
+    <p class="note" id="cfText"></p>
+    <div class="row2"><button class="btn danger" id="cfYes">Evet</button><button class="btn sec" data-close>Vazgeç</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mHow" hidden>
+  <div class="box how">
+    <h3 class="h3">Pişti nasıl oynanır?</h3>
+    <div class="howSteps">
+      <section><h4>1. Amaç</h4><p>Yerdeki kartları toplayıp puan almak. Bitiş puanına (genelde 101) ilk ulaşan kazanır. Eşli oyunda karşındaki arkadaşınla puanlarınız birleşir.</p></section>
+      <section><h4>2. Dağıtım</h4><p>Ortaya 4 kart konur: 3'ü kapalı, en üstteki açık. Her oyuncuya 4 kart dağıtılır. Herkesin eli bitince deste bitene kadar yeniden 4'er kart dağıtılır.</p><div class="mini"><i class="cb"></i><i class="cb"></i><i class="cb"></i><i class="cf">7♥</i></div></section>
+      <section><h4>3. Kart almak</h4><p>Sıran gelince elinden bir kart atarsın. Attığın kart yerdeki <b>en üstteki kartla aynı</b> ise (7 üstüne 7) yerdeki bütün kartları alırsın.</p><div class="mini"><i class="cf">7♥</i><span>+</span><i class="cf">7♠</i><span>= hepsi senin</span></div></section>
+      <section><h4>4. Vale her şeyi alır</h4><p><b>Vale (J)</b> hangi kartın üstüne atılırsa atılsın yerdekilerin hepsini alır. Valeni yerde çok kart birikince kullan.</p><div class="mini"><i class="cf">K♦</i><span>+</span><i class="cf">J♣</i><span>= hepsi senin</span></div></section>
+      <section><h4>5. Pişti!</h4><p>Yerde <b>tek kart</b> varken aynısını atarsan <b>pişti</b> yaparsın: 10 puan. Vale üstüne vale ile pişti 20 puan. Pişti yapınca karakterin ayağa kalkar, kartı masaya çarpar.</p><div class="mini"><i class="cf">Q♥</i><span>+</span><i class="cf">Q♣</i><span>= PİŞTİ +10</span></div></section>
+      <section><h4>6. Kapalı kartlar</h4><p>Masayı ilk alan, en baştaki 3 kapalı kartı da alır ve sadece o görür. Bu kartları aklında tut: hangi kartların çıktığını bilmek kart saymanı kolaylaştırır. Üstteki 👁 düğmesiyle tekrar bakabilirsin.</p></section>
+      <section><h4>7. El sonu puanları</h4>
+        <table class="sum"><tr><td>En çok kart</td><td>3</td></tr><tr><td>Her As</td><td>1</td></tr><tr><td>Her Vale</td><td>1</td></tr><tr><td>Sinek 2 (2♣)</td><td>2</td></tr><tr><td>Karo 10 (10♦)</td><td>3</td></tr><tr><td>Pişti</td><td>10</td></tr><tr><td>Vale piştisi</td><td>20</td></tr></table>
+        <p>Destede kalan son kartları en son kart alan oyuncu alır.</p></section>
+      <section><h4>8. Çipler ve salonlar</h4><p>Her salonun bir giriş ücreti vardır; oyun başlarken herkes ücreti ortaya koyar, kazanan ortadaki ödülü alır. Kaybeden de eli boş kalkmaz: herkes çay parası, her pişti için de ayrıca bonus kazanır. Her gün 1.000 çip çay paran hazır; “Mahalle Kahvesi” her zaman bedava.</p></section>
+      <section><h4>9. İpuçları</h4><p>Yer boşken değerli kart (As, 10♦, 2♣) atma; rakibe pişti fırsatı verir. Çok çıkmış bir sayıyı atmak daha güvenlidir. Her hamle için 25 saniyen var; süre dolarsa kartı senin yerine sistem atar.</p></section>
+    </div>
+    <button class="btn pri" data-close>Anladım, oynayalım</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
