@@ -226,7 +226,7 @@ function renderShop() {
   $('#btnAd').textContent = shop.adLeft > 0 ? `Reklam izle: +500 çip (bugün ${shop.adLeft} hak)` : 'Bugünkü reklam hakkın bitti';
   $('#btnAd').disabled = shop.busy || shop.adLeft <= 0;
   $('#packList').innerHTML = PACKS.map(([id, n]) => { const p = shop.products.find((x) => x.identifier === id); return p ? `<button class="pack" data-id="${id}"><i class="coinI"></i><b>${fmt(n)}</b><span>${esc(p.priceString)}</span></button>` : ''; }).join('');
-  $('#shopNote').textContent = !shop.products.length ? '' : me.anon ? 'Çip satın almak için önce e-posta ile kayıt ol; misafir hesabı cihaz değişince kaybolur.' : 'Ödeme App Store hesabından alınır.';
+  $('#shopNote').textContent = !shop.products.length ? '' : me.anon ? 'Ödeme App Store hesabından alınır. Misafir hesabındaki çipler uygulama silinince kaybolur; kalıcı olması için profilden e-posta ile kayıt olabilirsin.' : 'Ödeme App Store hesabından alınır.';
 }
 $('#btnAd').addEventListener('click', async () => {
   if (shop.busy) return; shop.busy = true; renderShop();
@@ -241,7 +241,6 @@ $('#btnAd').addEventListener('click', async () => {
 });
 $('#packList').addEventListener('click', async (ev) => {
   const b = ev.target.closest('.pack'); if (!b || shop.busy) return;
-  if (me.anon) { toast('Çip satın almak için önce e-posta ile kayıt ol.'); return; }
   shop.busy = true; renderShop();
   try {
     const t = await window.Capacitor.Plugins.NativePurchases.purchaseProduct({ productIdentifier: b.dataset.id, quantity: 1, appAccountToken: me.uid });
